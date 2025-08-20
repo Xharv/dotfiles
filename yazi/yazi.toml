@@ -1,0 +1,18 @@
+[opener]
+open=[
+	{ run='qimgv "$@"', orphan=true, for='unix' },
+]
+edit=[
+	{ run='nvim "$@"', block=true, for='unix' }
+]
+play=[
+	{ run='mpv "$@"', orphan=true, for="unix" }
+]
+
+[open]
+rules=[
+	{ mime="image/*", use="open" },
+	{ mime="text/*", use="edit" },
+	{ mime="video/*", use="play" },
+	{ mime="audio/*", use="play" },
+] 

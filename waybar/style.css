@@ -1,0 +1,61 @@
+@import "../colors/colors.css";
+
+* {
+  font-family: JetBrainsMono Nerd Font, sans-serif;
+  font-size: 13px;
+  border: none;
+}
+
+window#waybar {
+  background: transparent;
+  color: #cdd6f4;
+  border: 2px solid @accent2;
+}
+
+#workspaces {
+  margin: 5px 0;
+  background: @base2;
+}
+
+#workspaces button {
+  color: #89b4fa;
+  background: transparent;
+  padding: 0 6px;
+}
+
+#workspaces button.active {
+  background: @accent2;
+  color: #C6DDF0;
+}
+
+#clock,
+#battery,
+#network,
+#pulseaudio,
+#tray,
+#custom-brightness,
+#custom-power {
+  margin: 0 4px;
+  background: @base2;
+  padding: 0 12px;
+  margin: 5px;
+}
+
+#custom-power {
+  background: transparent;
+}
+
+#battery.warning {
+  background: #f9e2af;
+  color: #1e1e2e;
+}
+
+#battery.critical {
+  background: #f38ba8;
+  color: #1e1e2e;
+}
+
+#workspaces button,
+#workspaces button.active {
+  border-radius: 0;
+}

@@ -1,0 +1,39 @@
+window {
+	margin: 0px;
+	border: 2px solid #4A2C2D;
+	background-color: rgba(85,75,81,0.4);
+	font-family: IBM Plex Mono, monospace;
+	font-weight: 600;
+}
+
+#input {
+	padding: 5px 15px;
+	margin: 5px;
+	border: none;
+	color: #f8f8f2;
+	border-radius: 0px;
+	background-color: rgba(74,44,45,0.7);
+}
+
+#inner-box {
+	margin: 5px;
+	border: none;
+	background-color: transparent;
+}
+
+#outer-box {
+	margin: 5px;
+	padding: 10px;
+	border: none;
+	background-color: rgba(85, 75, 81, 0.4);
+}
+
+#text {
+	margin: 5px;
+	border: none;
+	color: #C6DDF0;
+} 
+
+#entry:selected {
+	background-color: rgba(74,44,45,0.7);
+}

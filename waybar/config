@@ -1,0 +1,71 @@
+{
+  "layer": "top",
+  "position": "top",
+  "margin-top": 2,
+  "margin-left": 5,
+  "margin-right": 5,
+  "margin-bottom": 0,
+  "modules-center": ["hyprland/workspaces"],
+  "modules-left": ["clock"],
+  "modules-right": ["custom/brightness", "pulseaudio", "network","battery", "custom/power", "tray"],
+
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "format": "{name}"
+  },
+
+  "clock": {
+    "format": "{:%a %d %b | %H:%M}",
+    "tooltip-format": "{:%Y-%m-%d %H:%M}",
+    "on-click": "gnome-calendar",
+    "interval": 60
+  },
+
+  "pulseaudio": {
+    "format": "  {volume}%",
+    "format-muted": " ---%",
+    "on-click": "pamixer -t",
+    "on-click-right": "pavucontrol",
+    "tooltip": false
+  },
+
+  "battery": {
+    "format": "{capacity}% {icon} ",
+    "format-charging": "{capacity}% 󰂄",
+    "format-icons": ["", "", "", "", ""],
+    "interval": 60,
+    "tooltip": false
+  },
+
+  "network": {
+    "format-wifi": "  {essid} ({signalStrength}%)",
+    "format-ethernet": "  Ethernet",
+    "format-disconnected": "⚠ Disconnected",
+    "on-click": "~/.local/bin/wifi_popup.sh",
+    "on-click-right": "kitty nmtui",
+    "tooltip": false
+  },
+
+  "custom/brightness": {
+    "format": "  {}%",
+    "tooltip": false,
+    "exec": "brightnessctl | awk -F '[()]' '/Current/ {gsub(\"%\", \"\", $2); print \"{\\\"text\\\": \\\"\" $2 \"\\\", \\\"percentage\\\": \" $2 \"}\"}'",
+    "interval": 5,
+    "on-scroll-up": "brightnessctl set +1%",
+    "on-scroll-down": "bash -c '[[ $(brightnessctl get) -le $(brightnessctl max | awk \"{print int(0.1 * \\$1)}\") ]] || brightnessctl set 1%-'",
+    "return-type": "json"
+  },
+
+  "custom/power": {
+    "format": "  ",
+    "tooltip": false,
+    "on-click": "swaync-client -t"
+  },
+
+  "tray": {
+    "icon-size": 14,
+    "spacing": 5,
+    "tooltip": false
+  }
+}
+
